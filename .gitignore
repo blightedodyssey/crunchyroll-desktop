@@ -1,0 +1,34 @@
+# Built binaries and generated Wails files
+/build/bin/
+/frontend/wailsjs/
+/preflight/
+*.exe
+*.dll
+*.msi
+*.msix
+*.syso
+node_modules/
+
+# Logs, local configuration, and browser profile data
+*.log
+.env
+.env.*
+CustomCrunchyroll/
+WebView2/
+EBWebView/
+*WebView2Profile/
+Cookies
+Cookies-journal
+Login Data
+Login Data-journal
+Local State
+IndexedDB/
+Local Storage/
+Session Storage/
+
+# OS and editor files
+Thumbs.db
+Desktop.ini
+.DS_Store
+.vscode/
+.idea/
