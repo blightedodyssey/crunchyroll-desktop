@@ -41,6 +41,9 @@
     fill: var(--bento-gold) !important;
   }
 
+  [fill="#ff640a" i], [fill="#ff5e00" i], [fill="#f47521" i] { fill: var(--bento-gold) !important; }
+  [stroke="#ff640a" i], [stroke="#ff5e00" i], [stroke="#f47521" i] { stroke: var(--bento-gold) !important; }
+
   /* ========== 3. HERO BANNER (RESTORE ARTWORK & ROUND CORNERS) ========== */
   [class*="hero-carousel"]:not([class*="hero-carousel"] *) {
     border-radius: 24px !important;

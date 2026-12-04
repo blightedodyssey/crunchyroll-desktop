@@ -25,6 +25,9 @@ var tiles string
 //go:embed assets/bootstrap.js
 var bootstrap string
 
+//go:embed assets/gold.js
+var gold string
+
 //go:embed assets/skip.js
 var skip string
 
@@ -48,7 +51,7 @@ func main() {
 		log.Fatal(err)
 	}
 	// skip goes first and stands alone: bootstrap returns early inside frames.
-	script := skip + "\n(() => {\nconst bentoCSS = " + string(css) + ";\n" + tiles + "\n" + bootstrap + "\n})();"
+	script := skip + "\n(() => {\nconst bentoCSS = " + string(css) + ";\n" + tiles + "\n" + gold + "\n" + bootstrap + "\n})();"
 	err = wails.Run(&options.App{
 		Title:                            "Crunchyroll",
 		Width:                            1360,

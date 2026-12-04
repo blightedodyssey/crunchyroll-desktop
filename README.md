@@ -3,6 +3,7 @@
 An unofficial Windows desktop wrapper for Crunchyroll, built with Go, Wails v2, and Microsoft Edge WebView2. It adds a purple-and-gold theme, a borderless window, and a gold pixel-art icon to the live Crunchyroll website.
 
 - Bento-style poster cards with pointer tilt and reduced-motion support
+- Gold in place of the site's orange, watch pages and loading spinner included
 - Automatic skip of intro, recap and credits, next episode when one ends, and `Shift+N` for the next episode now
 - Local WebView2 profile for persistent sign-in at `%LOCALAPPDATA%\CustomCrunchyroll\WebView2`
 - `F11` fullscreen with a return to the previous window size

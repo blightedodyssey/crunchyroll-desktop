@@ -10,7 +10,7 @@ frame.replaceSync([
   "html:not([data-cr-native-theater]) body { margin-top: 32px !important; }",
   'html:not([data-cr-native-theater]) header[data-t="header-default"] .header-content { top: 32px !important; }',
   "html[data-cr-native-theater] cr-native-caption { display: none !important; }",
-  "html[data-cr-native-theater] { background: #000; }",
+  "html[data-cr-native-theater], html[data-cr-native-theater] :is(body, main, .erc-page-layout) { background: #000 !important; }",
   "html[data-cr-native-theater] video { object-fit: contain !important; }",
   'html[data-cr-native-theater] :is(#vilos-player, [data-t="video-player"], [class*="video-player-container"]) { aspect-ratio: 16 / 9; max-width: min(100vw, 177.778vh); max-height: 100vh; margin-inline: auto; }',
 ].join("\n"));
@@ -64,14 +64,16 @@ function addCaption() {
   document.documentElement.append(host);
 }
 
-const authOrPlayer = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:login|signin|sign-in|register|signup|sign-up|account|activate|auth|oauth|watch)(?:[/-]|$)/i;
+const authPage = /^\/(?:[a-z]{2}(?:-[a-z]{2})?\/)?(?:login|signin|sign-in|register|signup|sign-up|account|activate|auth|oauth)(?:[/-]|$)/i;
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const scanTiles = startTileEffects();
+const recolor = startRecolor();
 let updatePending = false;
 
 function reconcile() {
   updatePending = false;
-  const useTheme = !authOrPlayer.test(location.pathname) &&
+  recolor();
+  const useTheme = !authPage.test(location.pathname) &&
     !document.querySelector('input[type="password"]');
   const sheets = document.adoptedStyleSheets;
   if (sheets.includes(theme) !== useTheme) {
@@ -96,6 +98,7 @@ for (const key of ["pushState", "replaceState"]) {
     return result;
   };
 }
+document.addEventListener("load", schedule, true); // late stylesheets
 addEventListener("popstate", schedule);
 addEventListener("pageshow", schedule);
 reducedMotion.addEventListener("change", schedule);
