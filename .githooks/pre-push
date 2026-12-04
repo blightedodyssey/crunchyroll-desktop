@@ -1,0 +1,4 @@
+#!/bin/sh
+set -e
+go test ./...
+for f in assets/*.js; do node --check "$f"; done
