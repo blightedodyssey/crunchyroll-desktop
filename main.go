@@ -53,7 +53,7 @@ func main() {
 	// skip goes first and stands alone: bootstrap returns early inside frames.
 	script := skip + "\n(() => {\nconst bentoCSS = " + string(css) + ";\n" + tiles + "\n" + gold + "\n" + bootstrap + "\n})();"
 	err = wails.Run(&options.App{
-		Title:                            "Crunchyroll",
+		Title:                            "CrunchyrollPG",
 		Width:                            1360,
 		Height:                           850,
 		MinWidth:                         640,

@@ -36,7 +36,7 @@ function addCaption() {
 
   const row = document.createElement("div");
   const drag = document.createElement("span");
-  drag.textContent = "Crunchyroll";
+  drag.textContent = "CrunchyrollPG";
   drag.addEventListener("pointerdown", event => {
     if (event.isTrusted && event.button === 0) send("drag");
   });
