@@ -25,6 +25,9 @@ var tiles string
 //go:embed assets/bootstrap.js
 var bootstrap string
 
+//go:embed assets/skip.js
+var skip string
+
 func allowNavigation(address string) bool {
 	u, err := url.Parse(address)
 	if err != nil || u.Scheme != "https" || u.User != nil || (u.Port() != "" && u.Port() != "443") {
@@ -44,7 +47,8 @@ func main() {
 	if err != nil {
 		log.Fatal(err)
 	}
-	script := "(() => {\nconst bentoCSS = " + string(css) + ";\n" + tiles + "\n" + bootstrap + "\n})();"
+	// skip goes first and stands alone: bootstrap returns early inside frames.
+	script := skip + "\n(() => {\nconst bentoCSS = " + string(css) + ";\n" + tiles + "\n" + bootstrap + "\n})();"
 	err = wails.Run(&options.App{
 		Title:                            "Crunchyroll",
 		Width:                            1360,
