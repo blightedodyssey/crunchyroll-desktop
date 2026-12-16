@@ -16,6 +16,7 @@
   const label = element => element.getAttribute("aria-label") || element.textContent || "";
 
   setInterval(() => {
+    if (document.documentElement.hasAttribute("data-cr-challenge")) return;
     const matches = [...document.querySelectorAll('button, [role="button"], [data-testid*="skip" i], [data-testid*="skip" i] *')]
       .filter(element => SKIP.test(label(element)) && visible(element));
     const button = matches.at(-1);
