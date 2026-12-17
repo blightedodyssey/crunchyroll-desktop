@@ -14,7 +14,6 @@ frame.replaceSync([
   "html[data-cr-native-theater] video { object-fit: contain !important; }",
   'html[data-cr-native-theater] :is(#vilos-player, [data-t="video-player"], [class*="video-player-container"]) { aspect-ratio: 16 / 9; max-width: min(100vw, 177.778vh); max-height: 100vh; margin-inline: auto; }',
 ].join("\n"));
-document.adoptedStyleSheets = [...document.adoptedStyleSheets, frame];
 
 const send = action => window.chrome?.webview?.postMessage("cr-window:" + action);
 
@@ -90,23 +89,42 @@ function schedule() {
   }
 }
 
-for (const key of ["pushState", "replaceState"]) {
-  const original = history[key];
-  history[key] = function (...args) {
-    const result = Reflect.apply(original, this, args);
-    schedule();
-    return result;
-  };
+// Cloudflare's "Just a moment..." / Turnstile page fingerprints the page it runs in, so it
+// must see an untouched browser: no patched natives, rewritten stylesheets or extra layout.
+// Only the window caption is added, so the frameless window stays movable and closable.
+function isCloudflareChallenge() {
+  return /^just a moment|^attention required|verify(ing)? you are human/i.test(document.title) ||
+    !!document.querySelector('#challenge-form, #challenge-running, #challenge-stage, .cf-turnstile, [name="cf-turnstile-response"], iframe[src*="challenges.cloudflare.com"]') ||
+    typeof window._cf_chl_opt !== "undefined" ||
+    location.pathname.startsWith("/cdn-cgi/") || location.search.includes("__cf_chl");
 }
-document.addEventListener("load", schedule, true); // late stylesheets
-addEventListener("popstate", schedule);
-addEventListener("pageshow", schedule);
-reducedMotion.addEventListener("change", schedule);
+
+function enhance() {
+  document.adoptedStyleSheets = [...document.adoptedStyleSheets, frame];
+  for (const key of ["pushState", "replaceState"]) {
+    const original = history[key];
+    history[key] = function (...args) {
+      const result = Reflect.apply(original, this, args);
+      schedule();
+      return result;
+    };
+  }
+  document.addEventListener("load", schedule, true); // late stylesheets
+  addEventListener("popstate", schedule);
+  addEventListener("pageshow", schedule);
+  reducedMotion.addEventListener("change", schedule);
+  reconcile();
+  new MutationObserver(schedule).observe(document.body, {childList: true, subtree: true});
+}
 
 function start() {
   addCaption();
-  reconcile();
-  new MutationObserver(schedule).observe(document.body, {childList: true, subtree: true});
+  if (isCloudflareChallenge()) {
+    // Solving the challenge reloads the page, which runs this script again without it.
+    document.documentElement.setAttribute("data-cr-challenge", "");
+    return;
+  }
+  enhance();
 }
 
 if (document.readyState === "loading") {
